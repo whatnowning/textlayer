@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Regional Performance</title>
+<style>
+:root{--accent:#0b6e4f}
+body{font:15px/1.55 -apple-system,Helvetica,sans-serif;background:#f7f7f5;margin:0;padding:48px}
+.card{background:#fff;border-radius:12px;padding:28px 32px;box-shadow:0 4px 20px rgba(0,0,0,.06);max-width:820px;margin:0 auto}
+table{border-collapse:collapse;width:100%;margin:20px 0}
+th,td{border-bottom:1px solid #e5e5e5;padding:10px 12px;text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#666}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#e6f4ee;color:var(--accent);font-size:12px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.delta.up{color:#0b6e4f}.delta.down{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Regional <span class="accent">Performance</span> Review</h1>
+  <p>Figures are <span class="note">unaudited <span class="em">and subject to change</span></span> until year end.</p>
+  <table>
+    <thead><tr><th>Region</th><th>Status</th><th class="num">Revenue</th><th class="num">Change</th></tr></thead>
+    <tbody>
+      <tr><td>North America</td><td><span class="pill">On track</span></td><td class="num">$4.2M</td><td class="num"><span class="delta up">+12%</span></td></tr>
+      <tr><td>Europe</td><td><span class="pill">At risk</span></td><td class="num">$2.9M</td><td class="num"><span class="delta down">&minus;3%</span></td></tr>
+      <tr><td>Asia&nbsp;Pacific</td><td><span class="pill">On track</span></td><td class="num">$1.7M</td><td class="num"><span class="delta up">+21%</span></td></tr>
+    </tbody>
+  </table>
+  <p class="footnote"><small>Source: internal finance dashboard, <time datetime="2026-09-30">30 Sep 2026</time>.</small></p>
+  <button type="button" onclick="alert('x')">Download CSV</button>
+  <svg width="120" height="20"><text x="0" y="15">Chart label</text></svg>
+</div>
+</body>
+</html>

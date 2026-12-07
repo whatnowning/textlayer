@@ -1,0 +1,209 @@
+:root {
+  --bg: #f5f5f4;
+  --chrome: rgba(250, 250, 249, 0.92);
+  --line: rgba(0, 0, 0, 0.09);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --faint: #a1a1a6;
+  --accent: #0071e3;
+  --accent-text: #fff;
+  --control: rgba(0, 0, 0, 0.055);
+  --control-hover: rgba(0, 0, 0, 0.085);
+  --seg-on: #fff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --card: #fff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --chrome: rgba(36, 36, 38, 0.94);
+    --line: rgba(255, 255, 255, 0.1);
+    --text: #f2f2f7;
+    --muted: #98989d;
+    --faint: #636366;
+    --accent: #0a84ff;
+    --control: rgba(255, 255, 255, 0.08);
+    --control-hover: rgba(255, 255, 255, 0.13);
+    --seg-on: #636366;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --card: #2c2c2e;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid;
+  grid-template-rows: 52px 1fr 26px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------ toolbar */
+.toolbar {
+  -webkit-app-region: drag;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px 0 88px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.toolbar button { -webkit-app-region: no-drag; }
+.doc-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.doc-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edited { color: var(--muted); font-size: 12px; }
+
+.mode-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--control);
+}
+.mode-switch button {
+  border: 0;
+  background: transparent;
+  padding: 3px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: default;
+  transition: background 0.15s, color 0.15s;
+}
+.mode-switch button[aria-checked="true"] { background: var(--seg-on); color: var(--text); box-shadow: var(--shadow); }
+.no-doc .mode-switch { opacity: 0.4; pointer-events: none; }
+
+.center-tools { display: flex; align-items: center; gap: 10px; }
+.format-tools { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--control); }
+.no-doc .format-tools, body.view-mode .format-tools { display: none; }
+.fmt {
+  width: 28px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: 13px/1 Georgia, "Times New Roman", serif;
+  cursor: default;
+  -webkit-app-region: no-drag;
+}
+.fmt:hover:not(:disabled) { background: var(--control-hover); }
+.fmt[aria-pressed="true"] { background: var(--seg-on); box-shadow: var(--shadow); }
+.fmt:disabled { color: var(--faint); }
+
+.actions { display: flex; justify-content: flex-end; gap: 6px; }
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: default;
+}
+.tool:hover:not(:disabled) { background: var(--control-hover); }
+.tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.tool.primary:not(:disabled).is-dirty { background: var(--accent); color: var(--accent-text); }
+.tool.primary:not(:disabled).is-dirty:hover { filter: brightness(1.08); }
+.tool:disabled { color: var(--faint); }
+.tool.large { height: 32px; padding: 0 16px; font-size: 13px; background: var(--accent); color: var(--accent-text); }
+
+/* ------------------------------------------------------------ canvas */
+.canvas { position: relative; min-height: 0; overflow: hidden; }
+#docFrame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+
+.empty { height: 100%; display: grid; place-items: center; padding: 32px; }
+.drop-card {
+  width: min(460px, 100%);
+  padding: 44px 40px 40px;
+  text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 18px;
+}
+.drop-icon { width: 46px; height: 46px; fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.drop-card h1 { font-size: 17px; font-weight: 600; margin: 14px 0 6px; }
+.drop-card p { margin: 0 auto 22px; color: var(--muted); max-width: 320px; line-height: 1.5; }
+kbd {
+  font: 11px/1 -apple-system, sans-serif;
+  padding: 2px 5px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background: var(--control);
+  border: 0.5px solid var(--line);
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: 10px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+
+/* ------------------------------------------------------------ status bar */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  background: var(--chrome);
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.status { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.status.flash { color: var(--text); }
+.status-right { display: flex; align-items: center; gap: 14px; }
+#changes.dirty { color: var(--text); }
+.chip {
+  border: 0;
+  border-radius: 10px;
+  padding: 1px 8px;
+  background: var(--control);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: default;
+}
+.chip:hover { background: var(--control-hover); }
+.popover {
+  position: fixed;
+  right: 12px;
+  bottom: 34px;
+  width: 340px;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+  user-select: text;
+}
+.popover h2 { font-size: 12px; margin: 0 0 6px; }
+.popover p { margin: 0 0 10px; color: var(--muted); }
+.popover ul { margin: 0 0 10px; padding-left: 18px; color: var(--muted); word-break: break-all; }

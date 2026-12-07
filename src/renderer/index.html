@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextLayer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="no-doc">
+<header class="toolbar">
+  <div class="doc-title">
+    <span class="doc-name" id="docName">TextLayer</span>
+    <span class="edited" id="edited" hidden>Edited</span>
+  </div>
+  <div class="center-tools">
+    <div class="mode-switch" role="radiogroup" aria-label="Mode">
+      <button type="button" role="radio" data-mode="view" aria-checked="false" title="View mode (⌘E)">View</button>
+      <button type="button" role="radio" data-mode="edit" aria-checked="true" title="Edit mode (⌘E)">Edit</button>
+    </div>
+    <div class="format-tools" id="formatTools" role="group" aria-label="Formatting">
+      <button type="button" class="fmt" data-format="bold" aria-pressed="false" title="Bold (⌘B)" disabled><b>B</b></button>
+      <button type="button" class="fmt" data-format="italic" aria-pressed="false" title="Italic (⌘I)" disabled><i>I</i></button>
+      <button type="button" class="fmt" data-format="underline" aria-pressed="false" title="Underline (⌘U)" disabled><u>U</u></button>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="tool" id="openBtn" title="Open… (⌘O)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5V15a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 17 15V8a1.5 1.5 0 0 0-1.5-1.5H10L8.3 4.5H4.5A1.5 1.5 0 0 0 3 6Z"/></svg>
+      <span>Open</span>
+    </button>
+    <button type="button" class="tool primary" id="saveBtn" title="Save (⌘S)" disabled>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 3.5h9l3 3v9a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z"/><path d="M7 3.5v4h6v-4M6.5 16.5v-5h7v5"/></svg>
+      <span>Save</span>
+    </button>
+  </div>
+</header>
+
+<main class="canvas" id="canvas">
+  <section class="empty" id="empty">
+    <div class="drop-card">
+      <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5.5h15l9.5 9.5v26a2 2 0 0 1-2 2h-22.5a2 2 0 0 1-2-2v-33.5a2 2 0 0 1 2-2Z"/><path d="M28 5.5v9.5h9.5M18 27l-3.5 3.5L18 34m12-7 3.5 3.5L30 34m-3.5-9-5 12"/></svg>
+      <h1>Open an HTML document</h1>
+      <p>Drop a file here, or press <kbd>⌘</kbd><kbd>O</kbd>. Edit its wording in place — the design stays exactly as it is.</p>
+      <button type="button" class="tool primary large" id="emptyOpenBtn">Choose File…</button>
+    </div>
+  </section>
+  <iframe id="docFrame" title="Document" sandbox="allow-same-origin" hidden></iframe>
+  <div class="drop-overlay" id="dropOverlay" hidden><div>Drop to open</div></div>
+</main>
+
+<footer class="statusbar">
+  <span class="status" id="status">No document</span>
+  <span class="status-right">
+    <button type="button" class="chip" id="noticeChip" hidden></button>
+    <span id="changes"></span>
+    <span id="encoding"></span>
+  </span>
+</footer>
+<div class="popover" id="noticePopover" hidden></div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
